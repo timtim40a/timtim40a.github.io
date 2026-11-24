@@ -18,6 +18,9 @@ function Header() {
                 <Link className={styles.link} href="/projects">
                     Projects
                 </Link>
+                <Link className={styles.link} href="/work-with-me">
+                    Work with me
+                </Link>
             </nav>
         </header>
     );

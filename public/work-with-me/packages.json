@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Your site reviewed",
+        "price": "from £100",
+        "description": "I go through your existing site (including AI/vibe-coded ones), send a written list of fixes, and can implement them.",
+        "reviewRounds": "—"
+    },
+    {
+        "name": "One-page site",
+        "price": "from £250",
+        "description": "A single scrolling page: intro, selected work, links and contact. Good for a first site or a single project.",
+        "reviewRounds": "1"
+    },
+    {
+        "name": "Your design, my build",
+        "price": "from £600",
+        "description": "You bring a finished design (Figma, mockup or reference site) and I build it faithfully, responsive and fast.",
+        "reviewRounds": "1"
+    },
+    {
+        "name": "Designed and built by me",
+        "price": "from £1,200",
+        "description": "I design the site around your work, then build it.",
+        "reviewRounds": "1 design + 1 build"
+    }
+]
