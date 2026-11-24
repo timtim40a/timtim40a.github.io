@@ -3,13 +3,20 @@ import artworks from "../../../public/artworks/artworks.json";
 import packages from "../../../public/work-with-me/packages.json";
 import quotes from "../../../public/work-with-me/example-quotes.json";
 import Tile from "../_components/tile/Tile";
+import TileCarousel from "../_components/tileCarousel/TileCarousel";
 import ContactForm from "./ContactForm";
+import HowItWorks from "./HowItWorks";
 import styles from "./workWithMe.module.css";
 
 // Rendered per request, so the random tile changes on every page load.
 export const dynamic = "force-dynamic";
 
 const tiles = [...projects, ...artworks];
+const packageTiles = packages.map((p) => ({
+    title: p.name,
+    price: p.price,
+    description: `${p.description} Review rounds: ${p.reviewRounds}`,
+}));
 
 export default function WorkWithMe() {
     // eslint-disable-next-line react-hooks/purity -- server component, rendered once per request
@@ -25,8 +32,9 @@ export default function WorkWithMe() {
                 time you add a new piece.
             </p>
 
-            <div className={styles.row}>
-                <ol className={styles.box} aria-label="How it works">
+            <HowItWorks tile={<Tile {...tile} />}>
+                <h2>How it works</h2>
+                <ol>
                     <li>
                         <strong>Chat.</strong> You tell me what you need, what
                         you have already (a design, a Squarespace, just an
@@ -46,32 +54,12 @@ export default function WorkWithMe() {
                         how to edit it, and you pay the remaining 50%.
                     </li>
                 </ol>
-                <div className={styles.box}>
-                    <Tile {...tile} />
-                </div>
-            </div>
+            </HowItWorks>
 
-            <h2>
-                Packages
-                <span aria-hidden="true">
-                    <br />
-                    Packages
-                </span>
-            </h2>
             <div className={styles.packages}>
-                {packages.map((p) => (
-                    <details key={p.name} className={styles.box}>
-                        <summary>
-                            <strong>
-                                {p.name} · {p.price}
-                            </strong>
-                        </summary>
-                        <p>{p.description}</p>
-                        <p>Review rounds: {p.reviewRounds}</p>
-                    </details>
-                ))}
+                <TileCarousel title="Packages" tiles={packageTiles} />
             </div>
-            <p className={styles.hint}>Tap a package for details</p>
+            <p className={styles.hint} />
 
             <div className={`${styles.row} ${styles.includes}`}>
                 <div>
@@ -142,7 +130,7 @@ export default function WorkWithMe() {
             <hr className={styles.divider} />
             <details>
                 <summary>
-                    <h2>
+                    <h2 className={styles.light}>
                         Example quotes{" "}
                         <span className={styles.chevron} aria-hidden="true">
                             v
@@ -165,7 +153,7 @@ export default function WorkWithMe() {
             </details>
 
             <hr className={styles.divider} />
-            <h2>
+            <h2 className={styles.light}>
                 Contact me <span aria-hidden="true">&gt;</span>
             </h2>
             <p>

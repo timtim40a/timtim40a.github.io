@@ -68,13 +68,13 @@ p,
 small,
 figcaption {
     font-family: var(--font-mono);
-    color: var(--colour-orange);
+    color: var(--colour-orange-light);
     margin: 20px;
 }
 
 input {
     font-family: var(--font-mono);
-    color: var(--colour-orange);
+    color: var(--colour-orange-light);
 }
 
 button {

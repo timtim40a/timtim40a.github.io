@@ -110,7 +110,10 @@
 
     .viewport {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        grid-template-columns: var(
+            --grid-columns,
+            repeat(auto-fill, minmax(250px, 1fr))
+        );
         overflow: visible;
         padding-inline: 0;
     }

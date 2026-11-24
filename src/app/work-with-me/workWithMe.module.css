@@ -6,7 +6,7 @@
 .page li,
 .form {
     font-family: var(--font-mono);
-    color: var(--colour-orange);
+    color: var(--colour-orange-light);
 }
 
 .page summary {
@@ -18,6 +18,10 @@
     display: none;
 }
 
+.light {
+    color: var(--colour-orange-light);
+}
+
 /* Phones: one column. 640px and up: two columns. */
 .row {
     display: grid;
@@ -26,31 +30,59 @@
     margin: 20px;
 }
 
-.box {
-    margin: 0;
-    padding: 10px;
-    border: 4px solid var(--colour-orange);
-    font-family: var(--font-mono);
-    color: var(--colour-orange);
-}
-
-.box p {
-    margin: 10px 0 0;
-}
-
-ol.box {
-    list-style-position: inside;
-}
-
-.packages {
-    display: grid;
+/* How it works. From 768px the tile sits beside it as a square exactly as
+   tall as the box (--side, measured by HowItWorks.tsx); below, it goes under. */
+.how {
+    display: flex;
+    flex-direction: column;
     gap: 20px;
     margin: 20px;
-    text-align: center;
+}
+
+.box {
+    padding: 10px;
+    border: 4px solid var(--colour-orange);
+    container-type: inline-size;
+}
+
+/* Never taller than wide: the steps scroll past that. */
+.steps {
+    max-height: 100cqw;
+    overflow-y: auto;
+
+    h2 {
+        margin: 0 0 10px;
+    }
+
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style-position: inside;
+    }
+}
+
+/* PACKAGES twice; the echo is decorative (empty alt text). */
+.packages {
+    --grid-columns: repeat(2, 1fr);
+
+    h2 {
+        text-transform: uppercase;
+        text-shadow: 3px 3px 0 var(--colour-orange-dark);
+    }
+
+    h2::after {
+        content: "\A Packages" / "";
+        white-space: pre;
+    }
 }
 
 .hint {
-    font-size: smaller;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+}
+
+.hint::before {
+    content: "Swipe Me!";
 }
 
 .dashed {
@@ -110,11 +142,14 @@ details[open] .chevron {
     border: 4px solid var(--colour-orange);
     background: linear-gradient(var(--colour-orange), var(--colour-orange))
         6px 6px / 8px calc(100% - 12px) no-repeat var(--colour-dark);
-    color: var(--colour-orange);
+    color: var(--colour-orange-light);
     font: inherit;
 }
 
+/* The message box fills the height of the fields beside it. */
 .field textarea {
+    flex: 1;
+    resize: none;
     background-size: 8px 30px;
 }
 
@@ -145,22 +180,35 @@ details[open] .chevron {
         display: block;
     }
 
-    .packages {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .packages .box {
-        aspect-ratio: 1 / 1;
-    }
-
     .message {
         grid-column: 2;
         grid-row: 1 / span 4;
     }
 }
 
+@media (min-width: 768px) {
+    .how {
+        flex-direction: row;
+        align-items: start;
+    }
+
+    .box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .square {
+        flex: none;
+        width: var(--side);
+    }
+
+    .hint::before {
+        content: "Hover Me!";
+    }
+}
+
 @media (min-width: 1024px) {
     .packages {
-        grid-template-columns: repeat(4, 1fr);
+        --grid-columns: repeat(4, 1fr);
     }
 }

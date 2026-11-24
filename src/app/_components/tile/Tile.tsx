@@ -5,17 +5,35 @@ import "./Tile.css";
 
 const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
-function Tile({ title, description, link, img, slideshow, github }: TileData) {
+function Tile({
+    title,
+    description,
+    link,
+    img,
+    slideshow,
+    github,
+    price,
+}: TileData) {
     return (
         <div className="tile">
             <div className="tile__body">
                 <div className="tile__square">
-                    {slideshow ? (
-                        <Slideshow tag={slideshow} />
+                    {price ? (
+                        <div className="tile__package">
+                            <p>{title}</p>
+                            <hr />
+                            <p className="tile__price">{price}</p>
+                        </div>
                     ) : (
-                        <img className="tile__image" src={img} alt="" />
+                        <>
+                            {slideshow ? (
+                                <Slideshow tag={slideshow} />
+                            ) : (
+                                <img className="tile__image" src={img} alt="" />
+                            )}
+                            <h3 className="tile__title">{title}</h3>
+                        </>
                     )}
-                    <h3 className="tile__title">{title}</h3>
                     <div className={labels.linksContainer}>
                         {link && (
                             <a href={link} {...newTab} className={labels.title}>
