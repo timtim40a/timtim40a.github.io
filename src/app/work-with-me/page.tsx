@@ -5,7 +5,6 @@ import quotes from "../../../public/work-with-me/example-quotes.json";
 import Tile from "../_components/tile/Tile";
 import TileCarousel from "../_components/tileCarousel/TileCarousel";
 import ContactForm from "./ContactForm";
-import HowItWorks from "./HowItWorks";
 import styles from "./workWithMe.module.css";
 
 // Rendered per request, so the random tile changes on every page load.
@@ -32,29 +31,32 @@ export default function WorkWithMe() {
                 time you add a new piece.
             </p>
 
-            <HowItWorks tile={<Tile {...tile} />}>
-                <h2>How it works</h2>
-                <ol>
-                    <li>
-                        <strong>Chat.</strong> You tell me what you need, what
-                        you have already (a design, a Squarespace, just an
-                        Instagram) and your rough budget.
-                    </li>
-                    <li>
-                        <strong>Quote.</strong>
-                        {" "}I send a one-page fixed-price quote listing exactly
-                        what&apos;s included.
-                    </li>
-                    <li>
-                        <strong>Build.</strong> 50% upfront, then I design
-                        and/or build, with set review rounds along the way.
-                    </li>
-                    <li>
-                        <strong>Launch.</strong> I put the site live, show you
-                        how to edit it, and you pay the remaining 50%.
-                    </li>
-                </ol>
-            </HowItWorks>
+            <div className={styles.how}>
+                <div className={styles.box}>
+                    <h2>How it works</h2>
+                    <ol>
+                        <li>
+                            <strong>Chat.</strong> You tell me what you need,
+                            what you have already (a design, a Squarespace, just
+                            an Instagram) and your rough budget.
+                        </li>
+                        <li>
+                            <strong>Quote.</strong>
+                            {" "}I send a one-page fixed-price quote listing
+                            exactly what&apos;s included.
+                        </li>
+                        <li>
+                            <strong>Build.</strong> 50% upfront, then I design
+                            and/or build, with set review rounds along the way.
+                        </li>
+                        <li>
+                            <strong>Launch.</strong> I put the site live, show
+                            you how to edit it, and you pay the remaining 50%.
+                        </li>
+                    </ol>
+                </div>
+                <Tile {...tile} />
+            </div>
 
             <div className={styles.packages}>
                 <TileCarousel title="Packages" tiles={packageTiles} />

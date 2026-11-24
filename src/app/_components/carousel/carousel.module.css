@@ -79,7 +79,7 @@
     /* Centres the first/last slide. cqw is .frame's width, which (unlike %)
        doesn't shrink as this padding grows, so the slide and padding sizes
        aren't circular. */
-    padding-inline: calc((100cqw - min(90cqw, 340px)) / 2);
+    padding-inline: calc((100cqw - clamp(267px, 90cqw, 340px)) / 2);
 }
 
 .viewport::-webkit-scrollbar {
@@ -88,7 +88,7 @@
 
 .slide {
     display: flex;
-    flex: 0 0 min(90cqw, 340px);
+    flex: 0 0 clamp(267px, 90cqw, 340px);
     scroll-snap-align: center;
 }
 
@@ -112,7 +112,7 @@
         display: grid;
         grid-template-columns: var(
             --grid-columns,
-            repeat(auto-fill, minmax(250px, 1fr))
+            repeat(auto-fill, minmax(267px, 1fr))
         );
         overflow: visible;
         padding-inline: 0;
