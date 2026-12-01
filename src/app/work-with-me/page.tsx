@@ -55,7 +55,7 @@ export default function WorkWithMe() {
                         </li>
                     </ol>
                 </div>
-                <Tile {...tile} />
+                <Tile {...tile} title={`Example project: ${tile.title}`} />
             </div>
 
             <div className={styles.packages}>
@@ -89,7 +89,7 @@ export default function WorkWithMe() {
                         <li>Logo or branding</li>
                         <li>
                             Domain and hosting fees (paid directly to the
-                            provider, usually £5–£20/month)
+                            provider, usually £5-£20/month)
                         </li>
                         <li>Ongoing maintenance after launch</li>
                     </ul>
@@ -123,7 +123,7 @@ export default function WorkWithMe() {
                         A review round is one combined list of feedback, which
                         I then implement. Each package includes a set number of
                         rounds, so projects stay on time and on budget. Extra
-                        rounds are £100–£150 each, and I&apos;ll always tell you
+                        rounds are £100-£150 each, and I&apos;ll always tell you
                         before one starts.
                     </p>
                 </div>
