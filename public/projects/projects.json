@@ -3,15 +3,22 @@
         "title": "Kochivnyky Playback",
         "description": "A portfolio website for a modern improvisation theatre group \"Kochivnyky\" (of which I am proudly part of). Built with React, TypeScript, Next.js and Sanity CMS.",
         "link": "https://kochivnyky-portfolio.vercel.app/",
-        "img": "portfolioKochivnyky.png",
+        "img": "kochivnyky.jpg",
         "github": "https://github.com/timtim40a/kochivnyky-portfolio"
     },
     {
         "title": "Potfolio Website",
         "description": "Professional artist's portfolio featuring unique design and responsive layout. React, TypeScript, Next.js, Sanity CMS.",
         "link": "https://altuniaa-portfolio.vercel.app/",
-        "img": "portfolioAlona.png",
+        "img": "portfolioAlona-new.png",
         "github": "https://github.com/timtim40a/altuniaa-portfolio"
+    },
+    {
+        "title": "Ulster Moss Archive",
+        "description": "Professional sculptor's portfolio and mythological diary. React, TypeScript, Next.js, Sanity CMS. Experimental responsive layout.",
+        "link": "https://www.ulsterartefacts.com/",
+        "img": "ulstermoss.png",
+        "github": "https://github.com/timtim40a/ulster-moss-archive"
     },
     {
         "title": "A Home",
@@ -21,24 +28,24 @@
         "github": "https://github.com/timtim40a/ahome"
     },
     {
-        "title": "Silver Lining",
+        "title": "Lineature",
         "description": "Typescript, React, Redux accessibility tool that can convert enormous volumes of texts like your favourite novels into a single scrolling marquee line. Regulate the speed, font size and more! Isn't it awesome?",
-        "link": "https://silverlining.timtimsays.art",
-        "img": "silverlining.png",
-        "github": "https://github.com/timtim40a/silverlining"
+        "link": "https://lineature.timtimsays.art",
+        "img": "lineature.png",
+        "github": "https://github.com/timtim40a/lineature"
     },
     {
         "title": "Graph Algorithms Visualiser",
         "description": "The visualiser offers 7 different algorithms to see in action as well as weight-randomization, switching graph's mode between directed and undirected, creating new nodes and edges, and controlling the algorithm's animations. You can also export yours and import community graphs",
         "link": "https://graph-algorithms-visualiser-psi.vercel.app/",
-        "img": "graph-algorithms-visualiser.png",
+        "img": "graph-algorithms-visualiser-new.png",
         "github": "https://github.com/timtim40a/graph-algorithms-visualiser"
     },
     {
         "title": "Novel Forest",
         "description": "A creative platform where users can generate ideas for their creative projects such as novels, paintings or any other art pieces. Browse a curated book store, generate ideas, all powered by APIs and built with HTML, CSS, and JavaScript",
         "link": "https://technative-academy.github.io/novel-forest/ask/",
-        "img": "novel-forest.png",
+        "img": "novel-forest-new.png",
         "github": "https://github.com/timtim40a/novel-forest"
     },
     {
@@ -52,7 +59,7 @@
         "title": "Multimedia project \"...\" for Playback Performance",
         "description": "TypeScript, React, React Hooks, Python+Django. A website created specifically as a part of Playback Performance \"...\" for the audience to suggest possible names for it.",
         "link": "https://timtim40a.github.io/kochivnyky/",
-        "img": "kochivnyky.png",
+        "img": "kochivnyky-new.png",
         "github": "https://github.com/timtim40a/kochivnyky"
     },
     {
