@@ -114,7 +114,7 @@ export default function WorkWithMe() {
                             you first and we&apos;ll discuss it. You&apos;ll
                             never be surprised by an unexpected number.
                         </li>
-                        <li>{"{{DISCOUNT_LINE}}"}</li>
+                        <li>{"Discounts up until the New Year are negotiable!"}</li>
                     </ol>
                 </div>
                 <div className={styles.rounds}>
