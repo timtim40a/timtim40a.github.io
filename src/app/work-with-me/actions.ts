@@ -26,7 +26,27 @@ export async function sendMessage(
     if (Object.keys(errors).length)
         return { errors, values, status: "Please fix the fields above." };
 
-    // TODO: send `values` (name, email, need, budget, message) through an
-    // email provider. Until then, submissions are validated but not delivered.
+    // Sent through Resend; replying to the email answers the visitor.
+    const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            from: "Website <contact@timtimsays.art>",
+            to: process.env.CONTACT_TO,
+            reply_to: values.email,
+            subject: `Work with me: ${values.name}`,
+            text: ["name", "email", "need", "budget", "message"]
+                .map((key) => `${key}: ${values[key] ?? ""}`)
+                .join("\n"),
+        }),
+    });
+    if (!res.ok)
+        return {
+            values,
+            status: "Sorry, that didn't send. Please email me instead.",
+        };
     return { status: sent };
 }
