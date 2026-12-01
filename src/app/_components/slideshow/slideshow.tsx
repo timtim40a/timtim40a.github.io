@@ -57,7 +57,9 @@ const Slideshow = ({ tag }: { tag: string }) => {
     if (!images.length) return <p>No artworks found for tag: {tag}</p>;
     return (
         <div className="slide-container">
-            <Fade arrows={false}>
+            {/* With one image, autoplay would fade it into itself and leave it
+                at opacity 0 (after the mouse leaves the tile). */}
+            <Fade arrows={false} autoplay={images.length > 1}>
                 {images.map((image) => (
                     <div key={image.public_id} className="slide">
                         <img

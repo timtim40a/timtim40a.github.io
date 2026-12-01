@@ -8,16 +8,22 @@ function Footer() {
                     <img
                         className={styles.logo}
                         src="/github-white-icon.webp"
-                    ></img>
+                        alt="GitHub"
+                    />
                 </a>
                 <a href="https://www.linkedin.com/in/tymur-soroka">
                     <img
                         className={styles.logo}
                         src="/linkedin-icon.png"
-                    ></img>
+                        alt="LinkedIn"
+                    />
                 </a>
                 <a href="https://drive.google.com/uc?export=download&id=1NjKA0Db2y4gTaLnAR57I3sNJatZiB9E9">
-                    <img className={styles.logo} src="/cv-icon.svg"></img>
+                    <img
+                        className={styles.logo}
+                        src="/cv-icon.svg"
+                        alt="Download CV"
+                    />
                 </a>
             </div>
             <div className={styles.textContainer}>

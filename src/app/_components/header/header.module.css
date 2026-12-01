@@ -21,7 +21,7 @@
     font-family: var(--font-pixel);
     color: var(--colour-dark);
     margin: 0;
-    font-size: 3.2em;
+    font-size: min(3.2em, 14vw);
 }
 
 .subtitle {
@@ -33,6 +33,7 @@
 .nav {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 8px;
     margin-top: 10px;
 }
